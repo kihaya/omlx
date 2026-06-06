@@ -77,6 +77,17 @@
         height: 100vh;
         /* fallback for browsers without dvh support */
         height: 100dvh;
+        /* iOS Safari: dvh doesn't fully account for the dynamic bottom
+           toolbar; -webkit-fill-available wins on iOS and keeps the input
+           area on-screen. */
+        height: -webkit-fill-available;
+    }
+
+    /* iOS Safari: pad the input area by the home-indicator safe area so it
+       sits above the bottom toolbar. Targets the last .p-4 (Input Area) in
+       the main column. */
+    .chat-shell > .flex-1 > .p-4:last-child {
+        padding-bottom: calc(1rem + env(safe-area-inset-bottom));
     }
 
     /* Scrollbar */
